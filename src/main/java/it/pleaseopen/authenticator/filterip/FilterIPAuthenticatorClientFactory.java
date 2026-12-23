@@ -113,4 +113,10 @@ public class FilterIPAuthenticatorClientFactory implements ClientAuthenticatorFa
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getAdapterConfiguration'");
     }
+
+    // getAdapterConfiguration exposes no value, so there is no secret to mask for read-only admins.
+    @Override
+    public Set<String> getAdapterConfigurationSecretKeys() {
+        return Collections.emptySet();
+    }
 }
