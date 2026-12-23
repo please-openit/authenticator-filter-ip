@@ -26,4 +26,4 @@ Copy the generated JAR from the `deployments/` directory to the `providers/` dir
 mvn clean test -Drevision=26.8.4 -Djava.version=21
 ```
 
-The tests also run during the build. They check the filtering done by `POIT-auth-IP-range`, and that `POIT-auth-IP-range-client` implements the API of the Keycloak version given by `revision`.
+The tests also run during the build. They check the filtering done by `POIT-auth-IP-range`, `POIT-auth-IP-range-client` and `POIT-cond-auth-IP-range`, and that `POIT-auth-IP-range-client` implements the API of the Keycloak version given by `revision`.
