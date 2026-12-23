@@ -10,6 +10,7 @@ import java.util.Map;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.keycloak.authentication.AuthenticationFlowContext;
 import org.keycloak.authentication.AuthenticationFlowError;
 import org.keycloak.authentication.ClientAuthenticationFlowContext;
@@ -52,6 +53,14 @@ class IpFiltersTest {
         assertEquals(allowed, authenticator(allowedIps, source), "POIT-auth-IP-range");
         assertEquals(allowed, clientAuthenticator(allowedIps, source), "POIT-auth-IP-range-client");
         assertEquals(allowed, condition(allowedIps, source), "POIT-cond-auth-IP-range");
+    }
+
+    @ParameterizedTest(name = "[{0}]")
+    @NullAndEmptySource
+    void unknownSourceIsNotLoopback(String source) {
+        takeTheSameDecision("127.0.0.1", source, false);
+        takeTheSameDecision("::1", source, false);
+        takeTheSameDecision("0.0.0.0-255.255.255.255", source, false);
     }
 
     private boolean authenticator(String allowedIps, String source) {
