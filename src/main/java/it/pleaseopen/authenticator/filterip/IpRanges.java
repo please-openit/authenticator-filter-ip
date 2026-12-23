@@ -18,8 +18,16 @@ final class IpRanges {
      * Tells whether an address belongs to a list of addresses and ranges ("low-high", bounds included)
      * separated by "##", the separator of Keycloak for multivalued settings. An entry that cannot be decoded
      * is logged and matches nothing.
+     *
+     * <p>An unknown source address matches nothing either. Keycloak gives a null address for an IPv6 client
+     * described by a Forwarded header (seen with 26.8.4 and KC_PROXY_HEADERS=forwarded), and InetAddress decodes
+     * a null or empty address as the loopback address.
      */
     static boolean contains(String allowedIps, String ipSource) {
+        if (ipSource == null || ipSource.isEmpty()) {
+            LOG.warn("Filter IP - unknown source address, no range can match");
+            return false;
+        }
         for (String range : allowedIps.split("##")) {
             try {
                 byte[] source = InetAddress.getByName(ipSource).getAddress();
