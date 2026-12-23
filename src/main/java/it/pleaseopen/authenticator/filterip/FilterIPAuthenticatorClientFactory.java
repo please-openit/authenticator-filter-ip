@@ -108,10 +108,11 @@ public class FilterIPAuthenticatorClientFactory implements ClientAuthenticatorFa
         return "POIT-auth-IP-range-client";
     }
 
+    // Called when an admin exports the adapter configuration of a client. The client is filtered on its
+    // IP address and presents no credential, so there is nothing to export.
     @Override
     public Map<String, Object> getAdapterConfiguration(KeycloakSession session, ClientModel client) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getAdapterConfiguration'");
+        return Collections.emptyMap();
     }
 
     // getAdapterConfiguration exposes no value, so there is no secret to mask for read-only admins.
