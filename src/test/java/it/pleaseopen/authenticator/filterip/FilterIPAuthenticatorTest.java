@@ -79,10 +79,7 @@ class FilterIPAuthenticatorTest {
                 .anyMatch(provider -> provider.type().equals(FilterIPAuthenticatorFactory.class)));
     }
 
-    /**
-     * Returns {@link #ALLOWED} or the error of the flow. The authenticator reports a failure for each entry
-     * that does not match, and Keycloak only keeps the last result, so this does too.
-     */
+    /** Returns {@link #ALLOWED} or the error of the flow. */
     private static Object authenticate(String allowedIps, String source) {
         AuthenticatorConfigModel config = new AuthenticatorConfigModel();
         config.setConfig(Map.of("Allowed IPs", allowedIps));
